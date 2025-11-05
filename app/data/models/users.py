@@ -1,8 +1,8 @@
 from sqlalchemy import Column, Integer, String
 from app.data.database import Base
+from sqlalchemy.orm import relationship
 
 class User(Base):
-
     __tablename__="users"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
@@ -11,6 +11,8 @@ class User(Base):
     birthday = Column(String(100))
     email = Column(String(120), unique=True, index=True)
     password = Column(String(20))
+
+    courses = relationship("UsersCourses", back_populates="user")
 
     def to_dict(self):
         return {
