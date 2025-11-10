@@ -1,9 +1,25 @@
+from fastapi import FastAPI
 from app.data.database import Base, engine
-from app.server import run_server
-from app.data import models
+from app.controller import user_controller, course_controller, users_courses_controller
+
+app = FastAPI(
+    title="QuizBee Backend",
+    description="Que tan avispa eres",
+    version="1.0.0"
+)
+
+Base.metadata.create_all(bind=engine)
+
+# Incluir routers
+app.include_router(user_controller.router)
+app.include_router(course_controller.router)
+app.include_router(users_courses_controller.router)
+
+@app.get("/")
+def read_root():
+    return {"message": "Servidor corriendo en http://localhost:8080"}
 
 if __name__ == "__main__":
-    print("Creando base de datos...")
-    Base.metadata.create_all(bind=engine)
-    print("Servidor corriendo en http://localhost:8080")
-    run_server()
+    import uvicorn
+    print("🚀 Servidor corriendo en http://localhost:8080")
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8080, reload=True)

@@ -1,26 +1,36 @@
+from fastapi import APIRouter, HTTPException, Body
 from app.services.user_services import list_users, create_user, login
-from app.util.json_response import json_response
-import json
 
-#Controlador que obtiene todos los usuarios - GET
-def get_users(handler):
+router = APIRouter(prefix="/users", tags=["Users"])
+
+# Controlador que obtiene todos los usuarios - GET
+@router.get("/")
+def get_users():
     users = list_users()
-    json_response(handler, users)
+    return users
 
-#Controlador que cree los usuarios - POST
-def post_user(handler):
-    length = int(handler.headers.get("Content-Length", 0))
-    body = handler.rfile.read(length)
-    data = json.loads(body)
-    new_user = create_user(data["name"], data["surName"], data["birthday"], data["email"], data["password"])
-    json_response(handler, new_user, status=200)
+# Controlador que crea usuarios - POST
+@router.post("/")
+def post_user(user_data: dict = Body(...)):
+    try:
+        new_user = create_user(
+            user_data["name"],
+            user_data["surName"],
+            user_data["birthday"],
+            user_data["email"],
+            user_data["password"]
+        )
+        return {"status": "success", "data": new_user}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
-#Controlador que busca usuario por email y contraseña - POST
-def login_user(handler):
-    length = int(handler.headers.get("Content-Length", 0))
-    body = handler.rfile.read(length)
-    data = json.loads(body)
-    user = login(data["email"], data["password"])
-    json_response(handler, user, status=200)
-
-
+# Controlador que busca usuario por email y contraseña - POST
+@router.post("/login")
+def login_user(credentials: dict = Body(...)):
+    try:
+        user = login(credentials["email"], credentials["password"])
+        if not user:
+            raise HTTPException(status_code=401, detail="Credenciales inválidas")
+        return {"status": "success", "data": user}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
