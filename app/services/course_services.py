@@ -11,8 +11,8 @@ def get_all_course():
     return [u.to_dict() for u in courses]
 
 #Crea el curso
-def post_course(name_course, count_question):
-    course = Course(name_course= name_course, count_question=count_question)
+def post_course(name_course):
+    course = Course(name_course= name_course)
     session.add(course)
     session.commit()
     session.refresh(course)

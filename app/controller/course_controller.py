@@ -18,7 +18,6 @@ def create_course(course_data: dict = Body(...)):
     try:
         new_course = post_course(
             course_data["name_course"],
-            course_data["count_question"]
         )
         return {"status": "success", "data": new_course}
     except KeyError:

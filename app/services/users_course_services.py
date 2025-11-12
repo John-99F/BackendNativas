@@ -30,3 +30,10 @@ def add_course_to_user(user_id, course_id, score):
     data = users_courses.to_dict()  # 
     session.close()
     return data
+
+#Obtiene a los usuarios por su id 
+def get_by_id_user_and_id_courses(user_id, course_id):
+    statement = select(UsersCourses).filter_by(user_id=user_id, course_id=course_id)
+    userCourses = session.scalars(statement=statement).all()
+    session.close()
+    return [u.to_dict() for u in userCourses]
