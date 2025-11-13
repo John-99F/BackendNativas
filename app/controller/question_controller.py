@@ -4,7 +4,7 @@ from app.services.question_services import get_all_questions, get_question_by_co
 router = APIRouter(prefix="/questions", tags=["Question"])
 
 # Controlador que obtiene todos las preguntas - GET
-@router.get("/")
+@router.get("")
 def get_all():
     try: 
         questions = get_all_questions()

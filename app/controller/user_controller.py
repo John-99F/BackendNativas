@@ -4,7 +4,7 @@ from app.services.user_services import list_users, create_user, login
 router = APIRouter(prefix="/users", tags=["Users"])
 
 # Controlador que obtiene todos los usuarios - GET
-@router.get("/")
+@router.get("")
 def get_users():
     users = list_users()
     return users

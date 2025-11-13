@@ -4,7 +4,7 @@ from app.services.course_services import get_all_course, post_course
 router = APIRouter(prefix="/courses", tags=["Courses"])
 
 # Controlador que obtiene todos los cursos - GET
-@router.get("/")
+@router.get("")
 def get_courses():
     try:
         courses = get_all_course()

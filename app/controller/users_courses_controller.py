@@ -4,7 +4,7 @@ from app.services.users_course_services import get_all_users_courses, add_course
 router = APIRouter(prefix="/info-user", tags=["Users-Courses"])
 
 # Controlador que obtiene todos los usuarios con curso - GET
-@router.get("/")
+@router.get("")
 def get_users_courses():
     try:
         courses = get_all_users_courses()
